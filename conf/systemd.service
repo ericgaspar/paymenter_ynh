@@ -1,18 +1,15 @@
 [Unit]
-Description=Small description of the service
-After=network.target
+Description=Paymenter Queue Worker
 
 [Service]
-Type=simple
 User=__APP__
 Group=__APP__
-WorkingDirectory=__INSTALL_DIR__/
-ExecStart=__INSTALL_DIR__/script
-StandardOutput=append:/var/log/__APP__/__APP__.log
-StandardError=inherit
+Restart=always
+ExecStart=/usr/bin/php__PHP_VERSION__ __INSTALL_DIR__/artisan queue:work
+StartLimitInterval=180
+StartLimitBurst=30
+RestartSec=5s
 
-### Depending on specificities of your service/app, you may need to tweak these
-### .. but this should be a good baseline
 # Sandboxing options to harden security
 # Details for these options: https://www.freedesktop.org/software/systemd/man/systemd.exec.html
 NoNewPrivileges=yes
