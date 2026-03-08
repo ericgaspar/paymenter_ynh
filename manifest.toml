@@ -4,8 +4,8 @@ packaging_format = 2
 
 id = "paymenter"
 name = "Paymenter"
-description.en = "webshop solution for hostings"
-description.fr = "Expliquez en *quelques* (10~15) mots l'utilité de l'app ou ce qu'elle fait (l'objectif est de donner une idée grossière pour des utilisateurs qui naviguent dans un catalogue de 100+ apps)"
+description.en = "Webshop solution for hostings"
+description.fr = "Webshop solution for hostings"
 
 version = "1.4.7~ynh1"
 
@@ -14,9 +14,7 @@ maintainers = ["eric_G"]
 [upstream]
 license = "MIT"
 website = "https://paymenter.org/"
-demo = "https://demo.example.com"
 admindoc = "https://paymenter.org/docs/installation/install"
-userdoc = "https://yunohost.org/apps"
 code = "https://github.com/Paymenter/Paymenter"
 
 [integration]
@@ -38,26 +36,11 @@ ram.runtime = "50M"
 
     [install.path]
     type = "path"
-    default = "/example"
+    default = "/paymenter"
 
     [install.init_main_permission]
     type = "group"
     default = "visitors"
-
-    [install.language]
-    ask.en = "Choose the application language"
-    ask.fr = "Choisissez la langue de l'application"
-    type = "select"
-    choices = ["fr", "en"]
-    default = "fr"
-
-    [install.admin]
-    type = "user"
-
-    [install.password]
-    help.en = "Use the help field to add an information for the admin about this question."
-    help.fr = "Utilisez le champ aide pour ajouter une information à l'intention de l'administrateur à propos de cette question."
-    type = "password"
 
 [resources]
 
@@ -67,7 +50,7 @@ ram.runtime = "50M"
     url = "https://github.com/Paymenter/Paymenter/releases/download/v1.4.7/paymenter.tar.gz"
     sha256 = "dd281fb32872ee291a8d6bfac41e41ad38fb3e0aada64160983bf491f452fe26"
 
-    autoupdate.strategy = "latest_github_tag"
+    autoupdate.strategy = "latest_github_release"
 
     [resources.system_user]
 
